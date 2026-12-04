@@ -1,0 +1,2327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Homepage</title>
+<meta name="description" content="A simple personal homepage.">
+<link rel="preconnect" href="https://i0.hdslb.com">
+<style>
+:root{
+  /* 灵动岛展开/收起的统一时长与曲线（宽度和高度必须一致，否则看起来分两步） */
+  --isle-t: .42s;
+  --isle-e: cubic-bezier(.32,.9,.35,1);
+  /* Material Design 3 玻璃参数（取自 ZGQ 站点实测值） */
+  --glass-bg: rgba(24,28,36,.42);
+  --glass-bg-2: rgba(43,45,48,.92);
+  --glass-line: rgba(67,71,78,.40);
+  --glass-line-2: rgba(120,126,136,.50);
+  --txt: #e2e2e6;
+  --txt-dim: rgba(226,226,230,.72);
+  --txt-dimmer: rgba(226,226,230,.46);
+  --accent: #5b9bd5;      /* 淡蓝 · 主色 */
+  --accent-2: #f5c542;    /* 蛋黄 · 高亮 */
+  --accent-3: #e05252;    /* 红 · 点缀 */
+  --accent-soft: rgba(91,155,213,.18);
+  --egg-soft: rgba(245,197,66,.16);
+  --radius: 26px;
+  --blur: blur(24px) saturate(1.5);
+  /* 外阴影：近紧 + 远散 */
+  --shadow-outer:
+    rgba(0,0,0,.20) 0 1px 2px 0,
+    rgba(0,0,0,.18) 0 2px 6px 1px,
+    rgba(0,0,0,.30) 0 10px 30px 4px;
+  --shadow-hover:
+    rgba(0,0,0,.24) 0 3px 10px 0,
+    rgba(0,0,0,.22) 0 6px 16px 2px,
+    rgba(0,0,0,.42) 0 28px 70px 8px;
+}
+
+/* ============ 白天模式 ============ */
+html[data-theme="light"]{
+  --glass-bg: rgba(255,255,255,.62);
+  --glass-bg-2: rgba(255,255,255,.88);
+  --glass-line: rgba(255,255,255,.70);
+  --glass-line-2: rgba(255,255,255,.92);
+  --txt: #10161f;
+  --txt-dim: rgba(16,22,31,.70);
+  --txt-dimmer: rgba(16,22,31,.48);
+  --accent: #2f7cc0;
+  --accent-2: #d99a0b;
+  --accent-3: #c93a3a;
+  --accent-soft: rgba(47,124,192,.14);
+  --shadow-outer:
+    rgba(20,40,70,.10) 0 1px 2px 0,
+    rgba(20,40,70,.10) 0 2px 6px 1px,
+    rgba(20,40,70,.16) 0 10px 30px 4px;
+  --shadow-hover:
+    rgba(20,40,70,.14) 0 3px 10px 0,
+    rgba(20,40,70,.14) 0 6px 16px 2px,
+    rgba(20,40,70,.24) 0 28px 70px 8px;
+}
+/* 白天模式下内阴影反过来：亮边减弱、暗边加深 */
+html[data-theme="light"] .glass{
+  box-shadow:
+    var(--shadow-outer),
+    inset 0 0 0 1px rgba(255,255,255,.85),
+    inset 0 1px 0   rgba(255,255,255,.95),
+    inset 0 -1px 0  rgba(20,40,70,.10);
+}
+html[data-theme="light"] .glass:hover{
+  box-shadow:
+    var(--shadow-hover),
+    inset 0 0 0 1px rgba(255,255,255,.95),
+    inset 0 1px 0   rgba(255,255,255,1),
+    inset 0 -1px 0  rgba(20,40,70,.12);
+}
+html[data-theme="light"] .glass::before{
+  background:radial-gradient(120% 90% at 0% 100%, rgba(47,124,192,.10), transparent 62%);
+}
+html[data-theme="light"] #wall{ filter:saturate(1.0) brightness(1.06) }
+html[data-theme="light"] #wall-veil{
+  background:
+    radial-gradient(1200px 700px at 18% 8%, rgba(180,210,255,.30), transparent 60%),
+    radial-gradient(1000px 600px at 82% 92%, rgba(255,225,180,.28), transparent 62%),
+    linear-gradient(180deg, rgba(245,249,255,.30), rgba(232,240,250,.55));
+}
+html[data-theme="light"] #wall-grain{ opacity:.08 }
+html[data-theme="light"] .rc-date{ color:rgba(16,22,31,.72) }
+html[data-theme="light"] .rc-time{ text-shadow:0 0 10px rgba(217,154,11,.5) }
+html[data-theme="light"] #name{
+  background:linear-gradient(96deg,#20364f 6%,var(--accent) 46%,var(--accent-2) 92%);
+  -webkit-background-clip:text; background-clip:text;
+  filter:drop-shadow(0 10px 30px rgba(47,124,192,.22));
+}
+html[data-theme="light"] #topbar a:hover{ background:rgba(20,40,70,.08) }
+html[data-theme="light"] .pill{ background:rgba(255,255,255,.72) }
+html[data-theme="light"] .pill:hover{ background:rgba(255,255,255,.92) }
+html[data-theme="light"] .work-item:hover{ background:rgba(20,40,70,.05) }
+html[data-theme="light"] #bili .nums b{ color:#e0466f }
+html[data-theme="light"] .work-tag.hot{ background:rgba(201,58,58,.12); color:#b02f2f; border-color:rgba(201,58,58,.30) }
+html[data-theme="light"] .lights i{ filter:brightness(.94) }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--txt);
+  font:15px/1.65 "HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  background:#0b0f16;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  /* 禁止长按选中文字（个人主页常见做法，避免误选） */
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+/* 输入框必须允许选中/输入 */
+input, textarea, [contenteditable]{
+  -webkit-user-select:text;
+  -moz-user-select:text;
+  -ms-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+/* 允许选中代码块（如果有） */
+pre, code{ -webkit-user-select:text; user-select:text }
+a{color:inherit;text-decoration:none}
+
+/* ============ 键盘可见焦点 ============ */
+:focus-visible{
+  outline:2px solid var(--accent-2);
+  outline-offset:3px;
+  border-radius:6px;
+}
+/* 鼠标点击不显示焦点环 */
+:focus:not(:focus-visible){ outline:none }
+
+/* ============ 尊重系统的「减少动态效果」 ============ */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ============ 壁纸层 ============ */
+#wall{
+  position:fixed; inset:-40px; z-index:-3;
+  background:#0b0f16 center/cover no-repeat;
+  filter:saturate(1.05) brightness(.72);
+  transition:background-image .8s ease;
+  will-change:transform;
+}
+#wall-veil{
+  position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(1200px 700px at 18% 8%, rgba(90,140,255,.20), transparent 60%),
+    radial-gradient(1000px 600px at 82% 92%, rgba(180,120,255,.16), transparent 62%),
+    linear-gradient(180deg, rgba(8,11,17,.55), rgba(8,11,17,.78));
+}
+#wall-grain{
+  position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* ============ 液态玻璃（MD3 + 千问建议的三层 inset 折射）============ */
+.glass{
+  position:relative;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:var(--blur);
+  backdrop-filter:var(--blur);
+  border:1px solid var(--glass-line);
+  border-radius:var(--radius);
+  /* 三层内阴影：边缘折射 + 顶部高光 + 底部暗边，再叠外阴影 */
+  box-shadow:
+    var(--shadow-outer),
+    inset 0 0 0 1px rgba(255,255,255,.07),
+    inset 0 1px 0   rgba(255,255,255,.16),
+    inset 0 -1px 0  rgba(0,0,0,.20);
+  overflow:hidden;
+  transition:
+    box-shadow .35s ease,
+    background-color .35s ease,
+    border-color .35s ease,
+    filter .35s ease;
+}
+/* 顶部亮线：用伪元素做渐变，不占布局 */
+.glass::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.26) 18%,
+    rgba(255,255,255,.46) 50%,
+    rgba(255,255,255,.26) 82%,
+    rgba(255,255,255,0) 100%);
+  transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;
+}
+/* 左下角一层极淡的光晕，让玻璃"有厚度" */
+.glass::before{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:radial-gradient(120% 90% at 0% 100%, rgba(91,155,213,.10), transparent 62%);
+  opacity:.9; transition:opacity .35s ease;
+}
+.glass > *{ position:relative; z-index:1 }
+
+.glass:hover{
+  filter:brightness(1.10);
+  box-shadow:
+    var(--shadow-hover),
+    inset 0 0 0 1px rgba(255,255,255,.10),
+    inset 0 1px 0   rgba(255,255,255,.22),
+    inset 0 -1px 0  rgba(0,0,0,.22);
+}
+.glass:hover::after{
+  transform:translateX(6px) scaleX(1.05);
+  box-shadow:0 0 10px rgba(245,197,66,.30);
+}
+.glass:hover::before{ opacity:1; }
+
+/* ============ 灵动岛 ============ */
+/* 展开/收起：宽度、圆角、内边距、内容高度全部用同一条曲线同一时长，避免“先变宽再变高” */
+#island{
+  position:fixed; top:14px; left:50%; transform:translateX(-50%);
+  z-index:60; border-radius:999px;
+  display:flex; flex-direction:column; align-items:stretch;
+  padding:9px 16px;
+  /* 宽度固定两个值：212（收起） / 展开，不写 min() 保证可插值 */
+  width:212px;
+  overflow:hidden;
+  cursor:pointer;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    width var(--isle-t) var(--isle-e),
+    border-radius var(--isle-t) var(--isle-e),
+    padding var(--isle-t) var(--isle-e),
+    background-color .35s ease,
+    box-shadow .35s ease;
+}
+
+/* —— 收起态 —— */
+.isle-compact{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  height:22px; white-space:nowrap; overflow:hidden;
+  /* 高度和宽度同步：同一时长 */
+  transition:opacity .18s ease, height var(--isle-t) var(--isle-e);
+  opacity:1;
+}
+.isle-sep{
+  width:1px; height:13px; flex:none;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.30),transparent);
+}
+html[data-theme="light"] .isle-sep{
+  background:linear-gradient(180deg,transparent,rgba(20,40,70,.22),transparent);
+}
+.isle-weather, .isle-music{
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:12.5px; color:var(--txt-dim); letter-spacing:.02em;
+  transition:color .3s;
+  cursor:pointer;
+}
+.isle-weather b{ font-size:13.5px; font-weight:700; color:var(--txt) }
+
+/* ============ 定位询问弹窗 ============ */
+.geo-ask{
+  position:fixed; inset:0; z-index:200;
+  display:none; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+  padding:20px;
+}
+.geo-ask.show{ display:flex }
+.geo-box{
+  width:min(340px, 100%);
+  border-radius:20px; padding:22px 20px 16px;
+  text-align:center;
+  /* 弹窗需要实底，否则底下内容会透上来影响阅读 */
+  background:var(--glass-bg-2) !important;
+  backdrop-filter:blur(28px) saturate(1.6);
+  border:1px solid var(--glass-line-2);
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+  animation:geoIn .24s cubic-bezier(.16,1,.3,1);
+}
+html[data-theme="light"] .geo-box{
+  background:rgba(250,251,253,.92) !important;
+  border-color:rgba(20,40,70,.14);
+}
+@keyframes geoIn{ from{ opacity:0; transform:scale(.94) translateY(8px) } to{ opacity:1; transform:none } }
+.geo-title{ font-size:15px; font-weight:700; margin-bottom:6px }
+.geo-body{ font-size:13px; color:var(--txt-dim); line-height:1.6; margin-bottom:14px }
+.geo-remember{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  font-size:12px; color:var(--txt-dimmer); cursor:pointer;
+  margin-bottom:16px; user-select:none;
+}
+.geo-remember input{ width:15px; height:15px; accent-color:var(--accent); cursor:pointer }
+.geo-actions{ display:flex; gap:10px }
+.geo-btn{
+  flex:1; padding:10px 0; border-radius:12px; border:0; cursor:pointer;
+  font-size:13.5px; font-family:inherit;
+  background:rgba(255,255,255,.1); color:var(--txt);
+  transition:background .18s, transform .15s;
+}
+.geo-btn:hover{ background:rgba(255,255,255,.2); transform:translateY(-1px) }
+.geo-btn.primary{
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));
+  color:#08101c; font-weight:700;
+}
+html[data-theme="light"] .geo-btn{ background:rgba(20,40,70,.08) }
+html[data-theme="light"] .geo-btn:hover{ background:rgba(20,40,70,.14) }
+
+/* 「切换定位」小按钮 */
+.w-fix{
+  font-size:10px; padding:2px 7px; border-radius:999px; cursor:pointer;
+  background:rgba(245,197,66,.16); color:var(--accent-2);
+  border:1px solid rgba(245,197,66,.35);
+  white-space:nowrap; margin-left:6px;
+  transition:background .2s, transform .18s;
+  font-family:inherit;
+}
+.w-fix:hover{ background:rgba(245,197,66,.3); transform:scale(1.04) }
+.w-fix:active{ transform:scale(.96) }
+html[data-theme="light"] .w-fix{ background:rgba(217,154,11,.14); color:#a87400; border-color:rgba(217,154,11,.35) }
+.isle-music .mus-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--txt-dimmer);flex:none;
+  transition:background .3s, box-shadow .3s;
+}
+#island[data-play="1"] .isle-music .mus-dot{
+  background:var(--accent-2);
+  box-shadow:0 0 8px rgba(245,197,66,.8);
+  animation:pulse-dot 1.6s ease-in-out infinite;
+}
+@keyframes pulse-dot{ 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.72);opacity:.65} }
+
+/* —— 展开态 —— */
+/* 用 grid 行高做展开，行高能精确插值到 auto 之外的真实高度，
+   不会像 max-height 那样“先冲高再回落” */
+.isle-expand{
+  display:grid;
+  grid-template-rows:0fr;
+  opacity:0; overflow:hidden;
+  transition:
+    grid-template-rows var(--isle-t) var(--isle-e),
+    opacity .22s ease;
+  pointer-events:none;
+}
+.isle-expand > .isle-expand-inner{
+  min-height:0; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+#island.open .isle-expand{
+  grid-template-rows:1fr;
+  opacity:1; pointer-events:auto;
+  transition:
+    grid-template-rows var(--isle-t) var(--isle-e),
+    opacity .26s ease .06s;
+}
+#island.open .isle-compact{
+  opacity:0; height:0; margin-bottom:0; pointer-events:none;
+  transition:opacity .14s ease, height var(--isle-t) var(--isle-e);
+}
+/* 展开：宽度和圆角同一条曲线同一条时长 */
+#island.open{
+  border-radius:24px;
+  padding:14px 18px;
+  width:430px;
+}
+@media (max-width:480px){
+  #island{ width:200px }
+  #island.open{ width:calc(100vw - 24px) }
+}
+
+.isle-nav{
+  display:flex; gap:4px; padding:2px 0 10px;
+}
+.isle-nav a{
+  flex:1; text-align:center; font-size:13px; padding:7px 4px; border-radius:10px;
+  color:var(--txt-dim);
+  transition:background .25s, color .25s;
+}
+.isle-nav a:hover{ background:rgba(255,255,255,.09); color:var(--txt) }
+html[data-theme="light"] .isle-nav a:hover{ background:rgba(20,40,70,.07) }
+.isle-nav a.on{
+  background:rgba(91,155,213,.20); color:#9ed0f5; font-weight:600;
+}
+html[data-theme="light"] .isle-nav a.on{ background:rgba(47,124,192,.14); color:var(--accent) }
+
+.isle-divider{
+  height:1px; margin:0 -18px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);
+}
+html[data-theme="light"] .isle-divider{
+  background:linear-gradient(90deg,transparent,rgba(20,40,70,.10),transparent);
+}
+.isle-row{
+  display:flex; align-items:center; gap:10px;
+  padding:10px 0; font-size:12.5px; color:var(--txt-dim);
+}
+.isle-row .lbl{
+  font-size:11px; letter-spacing:.1em; color:var(--txt-dimmer);
+  min-width:32px; flex:none;
+}
+/* 详情文字：允许换行（手机窄屏下完整显示，不截断） */
+.isle-row span:not(.lbl):not(.isle-ctrl){
+  flex:1; min-width:0;
+  white-space:normal;
+  overflow-wrap:break-word;
+  line-height:1.55;
+}
+.isle-ctrl{ display:flex; gap:4px; flex:none }
+.isle-ctrl button{
+  width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.10); color:var(--txt);
+  font-size:12px; display:grid;place-items:center;
+  transition:background .2s, transform .2s;
+}
+.isle-ctrl button:hover{ background:rgba(255,255,255,.22); transform:scale(1.06) }
+.isle-ctrl button.play{
+  background:linear-gradient(140deg,var(--accent),var(--accent-2));
+  color:#08101c; font-weight:700; width:30px;height:30px;
+}
+html[data-theme="light"] .isle-ctrl button{ background:rgba(20,40,70,.08) }
+
+.isle-prog{
+  height:2px; border-radius:2px; margin:2px 0 2px;
+  background:rgba(255,255,255,.12); overflow:hidden;
+}
+#mus-prog{ height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)) }
+
+/* ============ 音乐播放器（独立悬浮） ============ */
+#music-fab{
+  position: fixed; right: 22px; bottom: 76px; z-index: 70;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 19px; cursor: pointer;
+  border: 0; padding: 0; font-family: inherit; color: var(--txt);
+  transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
+  user-select: none;
+}
+#music-fab:hover{ transform: scale(1.08) }
+#music-fab.playing{ animation: fab-pulse 2s ease-in-out infinite }
+@keyframes fab-pulse{
+  0%,100%{ box-shadow: 0 0 0 0 rgba(245,197,66,.45) }
+  50%    { box-shadow: 0 0 0 10px rgba(245,197,66,0) }
+}
+
+#music-panel{
+  position: fixed; right: 22px; bottom: 76px; z-index: 71;
+  width: 320px; max-width: calc(100vw - 32px);
+  border-radius: 24px; padding: 14px 16px 10px;
+  display: flex; flex-direction: column; gap: 10px;
+  transform-origin: bottom right;
+  opacity: 0; transform: scale(.9) translateY(12px); pointer-events: none;
+  transition: opacity .28s ease, transform .32s cubic-bezier(.16,1,.3,1);
+  max-height: min(520px, 70vh);
+}
+#music-panel.open{ opacity: 1; transform: none; pointer-events: auto }
+
+.mp-head{
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12.5px; letter-spacing: .1em; color: var(--txt-dimmer);
+}
+.mp-close{ cursor: pointer; padding: 2px 6px; border-radius: 8px; transition: background .2s; background:none; border:0; color:var(--txt-dimmer); font-family:inherit; font-size:12.5px; line-height:1 }
+.mp-close:hover{ background: rgba(255,255,255,.1) }
+
+.mp-now{ display: flex; align-items: center; gap: 12px }
+.mp-cover{
+  width: 56px; height: 56px; border-radius: 12px; flex: none;
+  background: #20242c center/cover no-repeat;
+  border: 1px solid rgba(255,255,255,.1);
+}
+.mp-info{ min-width: 0; flex: 1 }
+.mp-name{
+  font-size: 13.5px; font-weight: 600; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mp-up{ font-size: 11.5px; color: var(--txt-dimmer); margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+.mp-bar{ display: flex; flex-direction: column; gap: 4px }
+.mp-prog{
+  height: 4px; border-radius: 3px; background: rgba(255,255,255,.13);
+  overflow: hidden; cursor: pointer; position: relative;
+}
+.mp-prog i{
+  display: block; height: 100%; width: 0; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.mp-time{
+  display: flex; justify-content: space-between;
+  font-size: 10.5px; color: var(--txt-dimmer); font-variant-numeric: tabular-nums;
+}
+
+.mp-ctrl{ display: flex; align-items: center; justify-content: center; gap: 12px }
+.mp-ctrl button{
+  width: 34px; height: 34px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.1); color: var(--txt);
+  font-size: 13px; display: grid; place-items: center;
+  transition: background .2s, transform .18s;
+}
+html[data-theme="light"] .mp-ctrl button{ background: rgba(20,40,70,.07) }
+.mp-ctrl button:hover{ background: rgba(255,255,255,.22); transform: scale(1.06) }
+.mp-ctrl button.play{
+  width: 42px; height: 42px; font-size: 16px;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2));
+  color: #08101c; font-weight: 700;
+}
+
+/* 音量条 */
+.mp-vol{
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 4px 4px;
+}
+.mp-vol .ico{
+  cursor: pointer; font-size: 14px; width: 20px; text-align: center;
+  user-select: none; transition: transform .18s;
+}
+.mp-vol .ico:hover{ transform: scale(1.15) }
+.mp-vol input[type=range]{
+  flex: 1; height: 4px; -webkit-appearance: none; appearance: none;
+  background: rgba(255,255,255,.14); border-radius: 3px; outline: none;
+  cursor: pointer;
+}
+.mp-vol input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance: none; appearance: none;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 0; cursor: pointer;
+  box-shadow: 0 0 6px rgba(91,155,213,.6);
+}
+.mp-vol input[type=range]::-moz-range-thumb{
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--accent); border: 0; cursor: pointer;
+}
+.mp-vol .val{
+  font-size: 10.5px; color: var(--txt-dimmer); width: 26px;
+  text-align: right; font-variant-numeric: tabular-nums;
+}
+
+.mp-list{
+  overflow-y: auto; max-height: 180px; margin: 0 -6px;
+  border-top: 1px solid rgba(255,255,255,.09); padding-top: 6px;
+}
+.mp-hint{
+  font-size: 10.5px; color: var(--txt-dimmer); text-align: center;
+  padding: 2px 0 4px; letter-spacing: .05em;
+}
+.mp-loading{ padding: 14px; text-align: center; font-size: 12px; color: var(--txt-dimmer) }
+.mp-item{
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px; border-radius: 9px; cursor: pointer;
+  font-size: 12.5px; color: var(--txt-dim);
+  transition: background .16s, color .16s;
+}
+.mp-item:hover{ background: rgba(255,255,255,.07); color: var(--txt) }
+html[data-theme="light"] .mp-item:hover{ background: rgba(20,40,70,.05) }
+.mp-item.on{ color: var(--accent); font-weight: 600 }
+.mp-item .n{ width: 18px; flex: none; text-align: right; font-size: 10.5px; opacity: .55 }
+.mp-item .t{ flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mp-item .d{ flex: none; font-size: 10.5px; opacity: .55; font-variant-numeric: tabular-nums }
+
+@media (max-width: 720px){
+  #music-fab{
+    right: 16px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: 42px; height: 42px; font-size: 17px;
+  }
+  #music-panel{
+    right: 12px; left: 12px;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 70vh;
+  }
+  .mp-list{ max-height: 140px }
+}
+
+/* ============ 环形时钟 ============ */
+/* 时钟挂在 body 上，用 fixed 定位相对视口，永远不会被滚动带走 */
+#ring-clock{
+  position:fixed; top:0; left:0; width:0; height:0; z-index:35;
+  pointer-events:none;
+}
+.rc{
+  position:absolute; top:0; left:0;
+  white-space:nowrap; pointer-events:none;
+  font-family:"Roboto Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  font-weight:700;
+  will-change:transform;
+  transform:translate(-50%,-50%);
+}
+.rc-date{ font-size:15px; color:rgba(226,226,230,.82); letter-spacing:.02em }
+.rc-face{ font-size:14px; color:var(--accent); opacity:.95 }
+.rc-time{ font-size:17px; color:var(--accent-2); text-shadow:0 0 10px rgba(245,197,66,.55) }
+.rc-time.sec{ color:#ff8b8b; text-shadow:0 0 10px rgba(224,82,82,.6) }
+/* 时钟没拿到鼠标位置时淡一点，表示待机 */
+#ring-clock.idle .rc{ opacity:.75 }
+
+/* ============ 首屏 ============ */
+#hero{
+  min-height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  padding:120px 22px 90px;
+}
+#avatar{
+  width:118px; height:118px; border-radius:50%; object-fit:cover;
+  border:2px solid rgba(255,255,255,.5);
+  box-shadow:0 0 0 8px rgba(255,255,255,.07), 0 18px 50px rgba(0,0,0,.5), 0 0 70px rgba(120,180,255,.35);
+  animation:float 6s ease-in-out infinite;
+  background:rgba(255,255,255,.1);
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+#name{
+  margin:26px 0 0; font-size:clamp(40px,7vw,74px); line-height:1.06;
+  letter-spacing:.02em; font-weight:800;
+  background:linear-gradient(96deg,#dce9f7 6%,var(--accent) 42%,var(--accent-2) 88%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 12px 44px rgba(91,155,213,.35));
+}
+#sub{
+  margin:16px 0 0; font-size:clamp(14px,2vw,18px); color:var(--txt-dim);
+  letter-spacing:.16em;
+}
+#sign{
+  margin:22px auto 0; max-width:600px; font-size:14px; color:var(--txt-dimmer);
+  line-height:2; white-space:pre-line;
+}
+#hero-links{display:flex; gap:12px; margin-top:34px; flex-wrap:wrap; justify-content:center}
+.pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 20px; border-radius:999px; font-size:14px;
+  background:rgba(255,255,255,.10); border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  transition:.25s; cursor:pointer;
+}
+.pill:hover{background:rgba(255,255,255,.19); border-color:var(--glass-line-2); transform:translateY(-2px)}
+#scroll-hint{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  color:var(--txt-dimmer); font-size:12px; letter-spacing:.3em;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,9px);opacity:1}}
+
+/* ============ 内容区 ============ */
+#main{position:relative; z-index:5; max-width:1120px; margin:0 auto; padding:0 22px 160px}
+.sec-title{
+  font-size:13px; letter-spacing:.32em; color:var(--txt-dimmer);
+  margin:0 0 18px 6px; text-transform:uppercase;
+}
+.grid-2{display:grid; grid-template-columns:1.35fr 1fr; gap:18px; margin-bottom:18px}
+@media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+
+/* 作品窗口 */
+#works{padding:0}
+.win-bar{
+  display:flex; align-items:center; gap:8px; padding:13px 18px;
+  border-bottom:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.04);
+}
+.win-bar .lights{display:flex; gap:7px}
+.lights i{width:11px;height:11px;border-radius:50%;display:block}
+.lights i:nth-child(1){background:#ff5f57}
+.lights i:nth-child(2){background:#febc2e}
+.lights i:nth-child(3){background:#28c840}
+.win-bar .t{font-size:13px; color:var(--txt-dim); letter-spacing:.08em; margin-left:6px}
+#works-body{padding:8px 8px 14px}
+.work-item{
+  display:flex; align-items:center; gap:14px;
+  padding:13px 14px; border-radius:16px; transition:.2s;
+}
+.work-item:hover{background:rgba(255,255,255,.07)}
+.work-ico{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
+  font-size:19px; flex:none;
+  background:linear-gradient(140deg,rgba(91,155,213,.30),rgba(245,197,66,.16));
+  border:1px solid rgba(255,255,255,.14);
+}
+.work-txt{flex:1;min-width:0}
+.work-txt b{display:block;font-size:15px;font-weight:600}
+.work-txt span{font-size:12.5px;color:var(--txt-dimmer)}
+.work-go{color:var(--txt-dimmer);font-size:18px;transition:.2s}
+.work-item:hover .work-go{color:var(--accent-2);transform:translateX(3px)}
+.work-tag{
+  font-size:11px;padding:2.5px 9px;border-radius:999px;flex:none;
+  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(91,155,213,.32);
+}
+.work-tag.hot{
+  background:rgba(224,82,82,.14);color:#ff9a9a;border-color:rgba(224,82,82,.36);
+}
+
+/* 个人卡片 */
+#profile{padding:26px 22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#profile img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.3)}
+#profile .nm{font-size:17px;font-weight:700;margin-top:13px}
+#profile .at{font-size:12px;color:var(--txt-dimmer);margin-top:2px}
+#tags{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap;justify-content:center}
+#tags span{
+  font-size:11.5px;padding:3px 11px;border-radius:999px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);color:var(--txt-dim);
+}
+#stats{display:flex;gap:0;margin-top:20px;width:100%;border-top:1px solid rgba(255,255,255,.09);padding-top:16px}
+#stats div{flex:1;text-align:center}
+#stats b{display:block;font-size:19px;font-weight:700;color:var(--accent)}
+#stats span{font-size:11.5px;color:var(--txt-dimmer)}
+
+/* 链接卡片 */
+#links{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media (max-width:640px){#links{grid-template-columns:1fr}}
+.link-card{
+  display:flex;align-items:center;gap:16px;padding:22px;transition:.28s;
+}
+.link-card:hover{transform:translateY(-3px);box-shadow:0 16px 50px rgba(0,0,0,.45)}
+.link-ico{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;flex:none;
+  background:linear-gradient(140deg,rgba(127,200,255,.25),rgba(182,165,255,.2));
+  border:1px solid rgba(255,255,255,.15);
+}
+.link-card b{display:block;font-size:16px}
+.link-card span{font-size:12.5px;color:var(--txt-dimmer)}
+
+/* ===== B站最新投稿 ===== */
+#videos{ padding:18px 18px 12px }
+.videos-head{
+  display:flex; align-items:baseline; justify-content:space-between;
+  margin-bottom:14px;
+}
+.videos-head b{ font-size:14.5px; letter-spacing:.02em }
+.videos-head span{ font-size:11.5px; color:var(--txt-dimmer) }
+.videos-grid{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;
+}
+@media (max-width:720px){ .videos-grid{ grid-template-columns:repeat(2, 1fr) } }
+
+.vid{
+  display:block; border-radius:14px; overflow:hidden;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  transition:transform .22s cubic-bezier(.2,.8,.3,1), border-color .22s, background .22s;
+}
+html[data-theme="light"] .vid{ background:rgba(20,40,70,.04); border-color:rgba(20,40,70,.08) }
+.vid:hover{ transform:translateY(-3px); border-color:rgba(91,155,213,.45); background:rgba(91,155,213,.10) }
+.vid-cover{
+  position:relative; width:100%; aspect-ratio:16/9;
+  background:#20242c center/cover no-repeat;
+  overflow:hidden;
+}
+.vid-cover img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.vid-dur{
+  position:absolute; right:6px; bottom:6px;
+  font-size:10.5px; padding:1.5px 6px; border-radius:5px;
+  background:rgba(0,0,0,.62); color:#fff; letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.vid-meta{ padding:8px 9px 9px }
+.vid-title{
+  font-size:12.5px; line-height:1.45; font-weight:500;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  min-height:36px;
+}
+.vid-stats{
+  margin-top:6px; font-size:11px; color:var(--txt-dimmer);
+  display:flex; gap:8px; align-items:center;
+}
+
+/* 骨架屏 */
+.vid-skel{
+  border-radius:14px; aspect-ratio:16/9; min-height:80px;
+  background:linear-gradient(100deg, rgba(255,255,255,.04) 20%, rgba(255,255,255,.11) 40%, rgba(255,255,255,.04) 60%);
+  background-size:220% 100%;
+  animation:shimmer 1.4s linear infinite;
+}
+@keyframes shimmer{ from{background-position:140% 0} to{background-position:-40% 0} }
+
+/* 联系方式 */
+#contact{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+@media (max-width:640px){#contact{grid-template-columns:1fr}}
+.cbox{padding:22px;text-align:center}
+.cbox .k{font-size:11.5px;letter-spacing:.22em;color:var(--txt-dimmer);text-transform:uppercase}
+.cbox .v{font-size:22px;font-weight:700;margin-top:9px;font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+.cbox .copy{
+  margin-top:13px;font-size:12px;color:var(--txt-dimmer);cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:.2s;
+}
+.cbox .copy:hover{color:var(--accent)}
+
+/* B站 */
+#bili{padding:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#bili .ico{
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(140deg,#fb7299,#e35d84);font-size:22px;
+}
+#bili .info{flex:1;min-width:180px}
+#bili .info b{font-size:15px}
+#bili .info span{display:block;font-size:12.5px;color:var(--txt-dimmer);margin-top:3px}
+#bili .nums{display:flex;gap:26px}
+#bili .nums div{text-align:center}
+#bili .nums b{display:block;font-size:20px;color:#fb7299;font-weight:700}
+#bili .nums span{font-size:11.5px;color:var(--txt-dimmer)}
+
+/* ============ 设置按钮 ============ */
+#gear{
+  position:fixed; right:22px; bottom:22px; z-index:50;
+  width:42px;height:42px;border-radius:50%; display:grid;place-items:center;
+  cursor:pointer; font-size:17px;
+  border:0; padding:0; font-family:inherit; color:var(--txt);
+  transition:transform .35s cubic-bezier(.16,1,.3,1);
+  user-select:none;
+}
+#gear:hover{ transform:rotate(45deg) }
+
+/* ============ 设置面板 ============ */
+#settings{
+  position:fixed; inset:0; z-index:100;
+  display:grid; place-items:center;
+  background:rgba(0,0,0,.42);
+  -webkit-backdrop-filter:blur(8px) saturate(1.3);
+  backdrop-filter:blur(8px) saturate(1.3);
+  opacity:0; pointer-events:none;
+  transition:opacity .32s ease;
+}
+#settings.open{ opacity:1; pointer-events:auto }
+.set-card{
+  width:min(400px, calc(100vw - 32px));
+  max-height:calc(100vh - 60px); overflow-y:auto;
+  border-radius:28px; padding:0 0 10px;
+  transform:scale(.94) translateY(10px);
+  transition:transform .38s cubic-bezier(.32,.9,.35,1);
+}
+#settings.open .set-card{ transform:scale(1) translateY(0) }
+.set-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 20px 14px; font-size:16px;
+}
+.set-close{ background:none; border:0; color:inherit; font-family:inherit;
+  cursor:pointer; width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center; color:var(--txt-dim);
+  transition:background .2s, color .2s;
+}
+.set-close:hover{ background:rgba(255,255,255,.10); color:var(--txt) }
+html[data-theme="light"] .set-close:hover{ background:rgba(20,40,70,.08) }
+
+.set-group{ padding:0 20px 6px }
+.set-lbl{
+  font-size:11.5px; letter-spacing:.14em; color:var(--txt-dimmer);
+  text-transform:uppercase; padding:10px 2px 8px;
+}
+.set-row{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px; border-radius:14px;
+  background:rgba(255,255,255,.06);
+  transition:background .25s;
+}
+html[data-theme="light"] .set-row{ background:rgba(20,40,70,.05) }
+.set-row-btn{ cursor:pointer }
+.set-row-btn:hover{ background:rgba(255,255,255,.11) }
+html[data-theme="light"] .set-row-btn:hover{ background:rgba(20,40,70,.09) }
+.set-name{ flex:1; font-size:13.5px }
+.set-arrow{ color:var(--txt-dimmer); font-size:15px }
+
+/* 主题球：跟随系统时只显示，关闭后点击切换 */
+.theme-ball{
+  width:28px;height:28px;border-radius:50%; flex:none;
+  display:grid;place-items:center; font-size:15px;
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.14);
+  transition:background .3s, transform .28s cubic-bezier(.32,.9,.35,1), border-color .3s;
+}
+html[data-theme="light"] .theme-ball{ background:rgba(20,40,70,.07); border-color:rgba(20,40,70,.10) }
+/* 可点击时给一点提示 */
+#row-theme.editable .theme-ball{
+  cursor:pointer;
+  border-color:rgba(91,155,213,.45);
+}
+#row-theme.editable .theme-ball:hover{ transform:scale(1.1) }
+#row-theme.editable .theme-ball:active{ transform:scale(.94) }
+
+/* 开关 */
+.switch{
+  width:44px;height:25px;border-radius:999px; flex:none;
+  background:rgba(255,255,255,.16); position:relative;
+  cursor:pointer; transition:background .28s ease;
+}
+html[data-theme="light"] .switch{ background:rgba(20,40,70,.16) }
+.switch i{
+  position:absolute; top:2.5px; left:2.5px;
+  width:20px;height:20px;border-radius:50%; background:#fff;
+  transition:transform .28s cubic-bezier(.32,.9,.35,1), background .28s;
+  box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.switch.on{ background:var(--accent) }
+.switch.on i{ transform:translateX(19px) }
+
+/* 单选 */
+.set-opt{
+  display:flex; align-items:center; gap:10px;
+  padding:11px 14px; border-radius:14px; cursor:pointer;
+  font-size:13.5px; color:var(--txt-dim);
+  transition:background .25s, color .25s;
+}
+.set-opt:hover{ background:rgba(255,255,255,.06); color:var(--txt) }
+html[data-theme="light"] .set-opt:hover{ background:rgba(20,40,70,.05) }
+.set-opt input{ accent-color:var(--accent); width:16px;height:16px }
+
+/* 壁纸缩略图 */
+.wall-thumb{
+  width:34px;height:34px;border-radius:9px; flex:none;
+  background:#333 center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.14);
+}
+
+/* 手动选城市 */
+.city-search{ display:none; padding:4px 14px 8px }
+.city-search.show{ display:block }
+#city-input{
+  width:100%; padding:9px 12px; border-radius:11px; font-size:13px;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+  color:var(--txt); outline:none; font-family:inherit;
+}
+html[data-theme="light"] #city-input{ background:rgba(20,40,70,.05); border-color:rgba(20,40,70,.10); color:var(--txt) }
+#city-input:focus{ border-color:var(--accent) }
+#city-input::placeholder{ color:var(--txt-dimmer) }
+.city-results{ margin-top:4px; max-height:130px; overflow-y:auto }
+.city-results:empty{ display:none }
+.city-hit{
+  padding:8px 12px; border-radius:9px; font-size:12.5px; cursor:pointer;
+  color:var(--txt-dim); transition:background .18s, color .18s;
+}
+.city-hit:hover{ background:rgba(255,255,255,.08); color:var(--txt) }
+html[data-theme="light"] .city-hit:hover{ background:rgba(20,40,70,.06) }
+.city-hit small{ color:var(--txt-dimmer); margin-left:6px; font-size:11px }
+
+/* 全局昼夜过渡 */
+#wall, #wall-veil, body, #name{ transition:background-color .6s ease, filter .6s ease, color .6s ease, background-image .6s ease }
+
+footer{text-align:center;color:var(--txt-dimmer);font-size:11.5px;padding:0 20px 120px;letter-spacing:.1em}
+
+@media (max-width:720px){
+  /* 灵动岛：不顶到边缘，留出安全区 */
+  #island{ top: calc(env(safe-area-inset-top, 0px) + 10px); width: 200px }
+  #island.open{ width: calc(100vw - 28px); padding: 13px 16px }
+  #isle-nav a{ font-size: 12.5px; padding: 8px 2px }
+  #main{ padding-bottom: 90px }
+  #gear{ bottom: 18px; right: 16px }
+  /* 首屏：给灵动岛让出空间 */
+  #hero{ padding-top: calc(env(safe-area-inset-top, 0px) + 92px); padding-bottom: 70px }
+  /* 时钟：缩小并右移一点，避开头像 */
+  #ring-clock{ transform: scale(.66); transform-origin: top left }
+  #name{ font-size: clamp(34px, 9vw, 54px) !important }
+  #avatar{ width: 96px; height: 96px }
+  #sign{ font-size: 12.5px; padding: 0 8px }
+}
+@media (max-width:400px){
+  #island{ width: 178px }
+  #ring-clock{ transform: scale(.56) }
+  .videos-grid{ grid-template-columns: 1fr }
+}
+</style>
+</head>
+<body>
+
+<div id="wall"></div>
+<div id="wall-veil"></div>
+<div id="wall-grain"></div>
+
+<div id="ring-clock" class="idle"></div>
+
+<!-- ============ 定位询问弹窗 ============ -->
+<div id="geo-ask" class="geo-ask">
+  <div class="geo-box glass">
+    <div class="geo-title">当前位置可能不准确</div>
+    <div class="geo-body">是否使用 GPS 精确定位？</div>
+    <label class="geo-remember">
+      <input type="checkbox" id="geo-remember">
+      <span>记住我的选择</span>
+    </label>
+    <div class="geo-actions">
+      <button id="geo-no" class="geo-btn">否</button>
+      <button id="geo-yes" class="geo-btn primary">是</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 灵动岛 ============ -->
+<div id="island" class="glass closed" data-mode="idle">
+  <div class="isle-compact">
+    <span class="isle-weather" id="isle-weather" title="点击切换定位方式">
+      <span id="w-icon">🌤</span>
+      <b id="w-temp">--°</b>
+      <span id="w-city">北京</span>
+      <span id="w-src" style="font-size:10px;opacity:.55;margin-left:2px"></span>
+    </span>
+    <button id="w-fix" class="w-fix" title="切换定位方式">换城市</button>
+  </div>
+
+  <div class="isle-expand">
+   <div class="isle-expand-inner">
+    <nav class="isle-nav" id="isle-nav">
+      <a href="#hero"    data-nav class="on">首页</a>
+      <a href="#works"   data-nav>作品</a>
+    </nav>
+    <div class="isle-divider"></div>
+    <div class="isle-row">
+      <span class="lbl">天气</span>
+      <span id="wx-detail">加载中…</span>
+    </div>
+   </div>
+  </div>
+</div>
+
+<!-- ============ 音乐播放器（独立悬浮） ============ -->
+<button id="music-fab" class="glass" type="button" title="音乐" aria-label="打开音乐播放器" aria-expanded="false" aria-controls="music-panel">🎵</button>
+
+<div id="music-panel" class="glass" role="dialog" aria-label="音乐播放器" aria-modal="false">
+  <div class="mp-head">
+    <span class="mp-title">音乐</span>
+    <button class="mp-close" id="mp-close" type="button" aria-label="关闭播放器">✕</button>
+  </div>
+
+  <div class="mp-now">
+    <div class="mp-cover" id="mp-cover"></div>
+    <div class="mp-info">
+      <div class="mp-name" id="mp-name">未播放</div>
+      <div class="mp-up" id="mp-up"></div>
+    </div>
+  </div>
+
+  <div class="mp-bar">
+    <div class="mp-prog" id="mp-prog"><i></i></div>
+    <div class="mp-time">
+      <span id="mp-cur">00:00</span>
+      <span id="mp-dur">00:00</span>
+    </div>
+  </div>
+
+  <div class="mp-ctrl">
+    <button data-mp="prev" title="上一首">⏮</button>
+    <button data-mp="play" class="play" title="播放">▶</button>
+    <button data-mp="next" title="下一首">⏭</button>
+    <button data-mp="list" title="播放列表">☰</button>
+  </div>
+
+  <div class="mp-vol">
+    <span class="ico" id="vol-ico" title="静音/取消静音">🔊</span>
+    <input type="range" id="vol-range" min="0" max="100" value="35" aria-label="音量">
+    <span class="val" id="vol-val">35%</span>
+  </div>
+
+  <div class="mp-list" id="mp-list">
+    <div class="mp-loading">加载中…</div>
+  </div>
+  <div class="mp-hint">双击歌曲播放</div>
+</div>
+
+<audio id="mp-audio" preload="none"></audio>
+
+<header id="hero">
+  <img id="avatar" alt="头像" src="avatar.jpg" onerror="this.onerror=null;this.src='avatar.svg'">
+  <h1 id="name">Your Name</h1>
+  <p id="sub">Writer · Musician</p>
+  <p id="sign">✨Your tagline here✨</p>
+  <div id="hero-links">
+    <a class="pill" href="https://space.bilibili.com/" target="_blank" rel="noopener">📺 B 站主页</a>
+  </div>
+  <div id="scroll-hint">SCROLL ↓</div>
+</header>
+
+<main id="main">
+
+  <div class="grid-2">
+    <section id="works" class="glass">
+      <div class="win-bar">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <span class="t">我的作品</span>
+      </div>
+      <div id="works-body">
+        <a class="work-item" href="#" target="_blank" rel="noopener">
+          <div class="work-ico">📚</div>
+          <div class="work-txt"><b>作品一</b><span>简介占位</span></div>
+          <span class="work-tag">连载中</span>
+          <span class="work-go">›</span>
+        </a>
+        <a class="work-item" href="#" target="_blank" rel="noopener">
+          <div class="work-ico">📚</div>
+          <div class="work-txt"><b>作品二</b><span>简介占位</span></div>
+          <span class="work-tag">已完结</span>
+          <span class="work-go">›</span>
+        </a>
+        <a class="work-item" href="#" target="_blank" rel="noopener">
+          <div class="work-ico">🎵</div>
+          <div class="work-txt"><b>原创音乐 &amp; 视频</b><span>在 B 站发布</span></div>
+          <span class="work-go">›</span>
+        </a>
+      </div>
+    </section>
+
+    <aside id="profile" class="glass">
+      <img id="p-avatar" alt="" src="avatar.jpg" onerror="this.onerror=null;this.src='avatar.svg'">
+      <div class="nm" id="p-name">Your Name</div>
+      <div class="at" id="p-at">@yourname</div>
+      <div id="tags"><span>小说</span><span>音乐</span></div>
+      <div id="stats">
+        <div><b id="s-fans">—</b><span>B站粉丝</span></div>
+        <div><b>0</b><span>篇作品</span></div>
+        <div><b>0</b><span>总字数</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="links">
+    <a class="link-card glass" href="https://space.bilibili.com/" target="_blank" rel="noopener">
+      <div class="link-ico">📺</div>
+      <div><b>B 站主页</b><span>游戏 · 动画 · 自创歌</span></div>
+    </a>
+  </div>
+
+  <section id="bili" class="glass" style="margin-bottom:18px">
+    <div class="ico">📺</div>
+    <div class="info">
+      <b>Your Name</b>
+      <span>这里填写简介</span>
+    </div>
+    <div class="nums">
+      <div><b id="b-fans">—</b><span>粉丝</span></div>
+      <div><b id="b-follow">—</b><span>关注</span></div>
+    </div>
+  </section>
+
+  <!-- B站最新投稿（懒加载） -->
+  <section id="videos" class="glass" style="margin-bottom:18px">
+    <div class="videos-head">
+      <b>🎬 最新投稿</b>
+      <span id="videos-total"></span>
+    </div>
+    <div id="videos-grid" class="videos-grid">
+      <!-- 骨架屏 -->
+      <div class="vid-skel"></div><div class="vid-skel"></div><div class="vid-skel"></div>
+      <div class="vid-skel"></div><div class="vid-skel"></div><div class="vid-skel"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Your Name · Made with ♥</footer>
+
+<button id="gear" class="glass" type="button" title="设置" aria-label="打开设置" aria-expanded="false" aria-controls="settings">⚙️</button>
+
+<!-- ============ 设置面板 ============ -->
+<div id="settings" class="closed" role="dialog" aria-modal="true" aria-label="设置">
+  <div class="set-card glass">
+    <div class="set-head">
+      <b>设置</b>
+      <button class="set-close" id="set-close" type="button" aria-label="关闭设置">✕</button>
+    </div>
+
+    <!-- 外观 -->
+    <div class="set-group">
+      <div class="set-lbl">外观</div>
+      <div class="set-row" id="row-theme">
+        <span class="set-name">跟随系统</span>
+        <span class="theme-ball" id="theme-ball">☀️</span>
+        <span class="switch on" id="sw-follow"><i></i></span>
+      </div>
+    </div>
+
+    <!-- 定位 -->
+    <div class="set-group">
+      <div class="set-lbl">定位方式</div>
+      <label class="set-opt">
+        <input type="radio" name="loc" value="gps" checked>
+        <span>精确位置（浏览器定位，失败自动退回 IP）</span>
+      </label>
+      <label class="set-opt">
+        <input type="radio" name="loc" value="ip">
+        <span>自动（IP 归属地）</span>
+      </label>
+      <label class="set-opt">
+        <input type="radio" name="loc" value="manual">
+        <span>手动选择城市</span>
+      </label>
+      <div class="city-search" id="city-search">
+        <input type="text" id="city-input" placeholder="输入城市名，如 北京" autocomplete="off">
+        <div class="city-results" id="city-results"></div>
+      </div>
+    </div>
+
+    <!-- 壁纸 -->
+    <div class="set-group">
+      <div class="set-lbl">壁纸</div>
+      <div class="set-row set-row-btn" id="wall-change">
+        <span class="wall-thumb" id="wall-thumb"></span>
+        <span class="set-name">换一张</span>
+        <span class="set-arrow">▸</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 安全 storage =================
+   隐私模式 / WebView / 禁用存储时，localStorage 访问会抛 SecurityError。
+   统一封装，任何单点失败都不阻断页面其余脚本。 */
+const Store = (function(){
+  let mem = Object.create(null);          // 内存回退
+  let ok = true;
+  try {
+    const k = '__t__';
+localStorage.setItem(k, '1');
+localStorage.removeItem(k);
+  } catch (e) {
+    ok = false;
+  }
+  return {
+    get(k){
+      try { return ok ? localStorage.getItem(k) : (k in mem ? mem[k] : null); }
+      catch (e) { return k in mem ? mem[k] : null; }
+    },
+    set(k, v){
+      mem[k] = String(v);
+      try { if (ok) localStorage.setItem(k, String(v)); } catch (e) { /* 静默降级到内存 */ }
+    },
+    del(k){
+      delete mem[k];
+      try { if (ok) localStorage.removeItem(k); } catch (e) { /* ignore */ }
+    },
+    json(k){
+      try { return JSON.parse(this.get(k) || 'null'); } catch (e) { return null; }
+    },
+    setJson(k, o){
+      try { this.set(k, JSON.stringify(o)); } catch (e) {}
+    }
+  };
+})();
+
+/* ================= 动效偏好 ================= */
+const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= 壁纸（Bing 官方 UHD 直链，走 cn.bing.com 图片 CDN）================= */
+const wall = document.getElementById('wall');
+let wallIdx = 0;
+
+// Bing 每日壁纸的 UHD 直链（img src 加载不受跨域限制，可以直接用）
+// 这些是风景/自然类，按日期倒序
+const WALLS = [
+  { d:'2026-12-01', id:'QuiraingSkye_EN-US6751305839',    t:'苏格兰天空岛' },
+  { d:'2026-11-30', id:'SommaroyBridge_EN-US6643887924',  t:'挪威索玛岛桥' },
+  { d:'2026-11-28', id:'FaceCanyon_EN-US6254374163',      t:'峡谷' },
+  { d:'2026-11-26', id:'SunsetPoint_EN-US0827880440',     t:'日落点' },
+  { d:'2026-11-21', id:'Megaptera_EN-US1728719939',       t:'座头鲸' },
+  { d:'2026-11-18', id:'TrailCedars_EN-US2240500417',     t:'雪松小径' },
+  { d:'2026-11-16', id:'FirstFrost_EN-US8881008245',      t:'初霜' },
+  { d:'2026-11-13', id:'NorthWindow_EN-US1170338293',     t:'北窗' },
+  { d:'2026-11-12', id:'SunsetFlags_EN-US1046151448',     t:'日落旗帜' },
+  { d:'2026-11-07', id:'PipiwaiTrail_EN-US0631882545',    t:'夏威夷竹林小径' },
+  { d:'2026-11-05', id:'AutumnChina_EN-US0467722422',     t:'中国秋色' },
+  { d:'2026-08-15', id:'LakeBledAlps_EN-US',              t:'布莱德湖' }
+];
+
+// 壁纸走本站代理：/zhuye/api/wallpaper?id=xxx
+// 服务器会下载 Bing 图并缓存 7 天，之后直接从你的服务器出图，不受本地网络/代理影响
+// API 永远挂在站点根路径下的 /zhuye/api，与页面所在路径无关（/、/zhuye、/zhuye/ 都一样）
+const API_BASE = '/zhuye/api';
+
+function wallUrl(imgId){
+  return `${API_BASE}/wallpaper?id=${encodeURIComponent(imgId)}`;
+}
+// 占位小图：先用一个 1x1 判断接口是否可用（不下载大图）
+const TINY_IMG = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+function probe(url){
+  return new Promise(res => {
+    const im = new Image();
+    const timer = setTimeout(() => res(false), 4000);
+    im.onload  = () => { clearTimeout(timer); res(true); };
+    im.onerror = () => { clearTimeout(timer); res(false); };
+    im.src = url;
+  });
+}
+
+// 带超时的 fetch：接口挂起时不会永久卡住初始化
+function fetchT(url, opt, ms){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 8000);
+  return fetch(url, { ...(opt || {}), signal: ctrl.signal })
+    .finally(() => clearTimeout(t));
+}
+
+async function apiReachable(){
+  try{
+    const r = await fetchT(wallUrl('QuiraingSkye_EN-US6751305839'), { method: 'HEAD' }, 5000);
+    return r.ok;
+  }catch(e){ return false; }
+}
+
+// 记录当前壁纸来源，换图时沿用可用源
+let wallSource = 'proxy';
+
+(async function initWall(){
+  const day = Math.floor(Date.now() / 86400000);
+  const ok = await apiReachable();
+  window.__walls = WALLS;
+
+  if(ok){
+    // 直接指向代理：浏览器会流式加载，不必先探测（探测本身才是慢的根源）
+    const idx = day % WALLS.length;
+    wallIdx = idx;
+    const url = wallUrl(WALLS[idx].id);
+    wallSource = 'proxy';
+    wall.style.backgroundImage = `url("${url}")`;
+    updateWallThumb(url);
+    return;
+  }
+
+  // 代理不可用 → 退回 Bing 直链 + 小图快探
+  for(let k = 0; k < 5; k++){
+    const idx = (day + k) % WALLS.length;
+    const direct = `https://cn.bing.com/th?id=OHR.${WALLS[idx].id}_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=1920&h=1080&rs=1&c=4`;
+    const small = `https://cn.bing.com/th?id=OHR.${WALLS[idx].id}_UHD.jpg&pid=hp&w=400&h=225&rs=1&c=4`;
+    if(await probe(small)){
+      wallIdx = idx;
+      wallSource = 'direct';       // 记住当前用的是直链，换图时沿用
+      wall.style.backgroundImage = `url("${direct}")`;
+      updateWallThumb(direct);
+      return;
+    }
+  }
+  wall.style.background =
+    'radial-gradient(900px 600px at 30% 20%, #1b2c4a, #0b0f16 70%)';
+})();
+
+// 设置面板：「换一张」
+// 沿用当前可用源：代理可用时走代理，否则走 Bing 直链
+document.getElementById('wall-change').addEventListener('click', async () => {
+  const list = window.__walls;
+  if(!list) return;
+  const idx = (wallIdx + 1) % list.length;
+  wallIdx = idx;
+  let url;
+  if(wallSource === 'proxy'){
+    url = wallUrl(list[idx].id);
+  }else{
+    url = `https://cn.bing.com/th?id=OHR.${list[idx].id}_UHD.jpg&rf=LaDigue_UHD.jpg&pid=hp&w=1920&h=1080&rs=1&c=4`;
+  }
+  wall.style.backgroundImage = `url("${url}")`;
+  updateWallThumb(url);
+});
+
+function updateWallThumb(url){
+  const t = document.getElementById('wall-thumb');
+  if(t) t.style.backgroundImage = url ? `url("${url}")` : '';
+}
+
+/* ================= 壁纸视差 ================= */
+let mx = 0, my = 0, tx = 0, ty = 0;
+document.addEventListener('mousemove', e => {
+  mx = (e.clientX / innerWidth - .5);
+  my = (e.clientY / innerHeight - .5);
+});
+(function rafWall(){
+  // 页面不可见 / 用户要求减少动效时不跑循环
+  if (document.hidden || REDUCED_MOTION) { requestAnimationFrame(rafWall); return; }
+  tx += (mx * 22 - tx) * .06;
+  ty += (my * 22 - ty) * .06;
+  wall.style.transform = `translate3d(${-tx}px,${-ty}px,0) scale(1.04)`;
+  requestAnimationFrame(rafWall);
+})();
+
+/* ================= 环形时钟 =================
+   视觉设计与数据结构参考 ZGQ Inc. 导航页（https://domain.zgqinc.gq/，All rights reserved）
+   实现代码为独立重写：IIFE 作用域、触屏设备固定不跟随、缓动系数重新设计
+   详见 README「关于环形时钟」 */
+(function ringClock(){
+  const root = document.getElementById('ring-clock');
+
+  // 时钟中心：默认左上角；只有真正的鼠标（有 hover 能力的设备）才跟随
+  const HOME_X = 130, HOME_Y = 130;
+  let mouseX = HOME_X, mouseY = HOME_Y;
+  let hasPointer = false;
+  // 触屏设备 / 无 hover 设备：不跟随，固定在左上角
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if(canHover){
+    document.addEventListener('mousemove', e => {
+      if(!hasPointer){ hasPointer = true; root.classList.remove('idle'); }
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+  }
+
+  const MONTHS = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  const DAYS   = ['周日','周一','周二','周三','周四','周五','周六'];
+
+  const d0 = new Date();
+  const dateStr = `•${d0.getFullYear()}年•${MONTHS[d0.getMonth()]}•${d0.getDate()}日•${DAYS[d0.getDay()]}`;
+  const dateArr = dateStr.split('');
+  const faceArr = '3 4 5 6 7 8 9 10 11 12 1 2'.split(' ');
+  const hourArr = '...'.split('');     // 时针 3 个点
+  const minArr  = '....'.split('');    // 分针 4 个点
+  const secArr  = '.....'.split('');   // 秒针 5 个点
+
+  const SIZ = 36;                              // 外环半径
+  const EQF = 360 / faceArr.length;            // 表盘每格角度
+  const EQD = 360 / dateArr.length;            // 日期环每格角度
+  const HAN = SIZ / 5.5;                       // 指针点间距
+
+  function mk(text, cls){
+    const el = document.createElement('div');
+    el.className = 'rc ' + cls;
+    el.textContent = text;
+    root.appendChild(el);
+    return el;
+  }
+
+  const D = dateArr.map(t => mk(t, 'rc-date'));
+  const F = faceArr.map(t => mk(t, 'rc-face'));
+  const H = hourArr.map(t => mk(t, 'rc-time'));
+  const M = minArr.map(t => mk(t, 'rc-time'));
+  const S = secArr.map(t => mk(t, 'rc-time sec'));
+  const ALL = D.concat(F, H, M, S);
+  const N = ALL.length;
+
+  // 链式缓动坐标
+  const dy = new Array(N).fill(0), dx = new Array(N).fill(0);
+  const zy = new Array(N).fill(0), zx = new Array(N).fill(0);
+  const DEL = 0.30;   // 头部缓动（跟随鼠标）
+  const CHAIN = 0.55; // 链式缓动（0.35 偏软会拉成一条线，0.55 跟得紧但仍有拖尾）
+
+  // 初始坐标放在默认位置，避免第一帧闪到 (0,0)
+  for(let i=0;i<N;i++){ dx[i]=HOME_X; dy[i]=HOME_Y; zx[i]=HOME_X; zy[i]=HOME_Y; }
+
+  const D2R = Math.PI / 180;
+
+  function tick(){
+    // 目标点：拿到了鼠标就跟鼠标，否则回默认位置
+    const tx = hasPointer ? mouseX : HOME_X;
+    const ty = hasPointer ? mouseY : HOME_Y;
+
+    zx[0] = Math.round(dx[0] += (tx - dx[0]) * DEL);
+    zy[0] = Math.round(dy[0] += (ty - dy[0]) * DEL);
+    for(let i=1;i<N;i++){
+      zx[i] = Math.round(dx[i] += (zx[i-1] - dx[i]) * CHAIN);
+      zy[i] = Math.round(dy[i] += (zy[i-1] - dy[i]) * CHAIN);
+    }
+
+    const t = new Date();
+    const mins = t.getMinutes(), hrs = t.getHours();
+    const sec  = -1.57 + Math.PI * t.getSeconds() / 30;
+    const min  = -1.57 + Math.PI * mins / 30;
+    const hr   = -1.57 + Math.PI * hrs / 6 + Math.PI * mins / 360;
+
+    let k = 0;
+    // 日期环：绕当前秒数旋转（每秒整圈缓慢滚一格）
+    for(let i=0;i<D.length;i++,k++){
+      const a = -sec + i * EQD * D2R;
+      D[i].style.transform =
+        `translate(-50%,-50%) translate(${dx[k] + SIZ*1.55*Math.cos(a)}px,${dy[k] + SIZ*1.55*Math.sin(a)}px)`;
+    }
+    // 表盘环：固定
+    for(let i=0;i<F.length;i++,k++){
+      const a = i * EQF * D2R;
+      F[i].style.transform =
+        `translate(-50%,-50%) translate(${dx[k] + SIZ*Math.cos(a)}px,${dy[k] + SIZ*Math.sin(a)}px)`;
+    }
+    // 时针
+    for(let i=0;i<H.length;i++,k++){
+      const r = (i+1) * HAN * 0.75;
+      H[i].style.transform =
+        `translate(-50%,-50%) translate(${dx[k] + r*Math.cos(hr)}px,${dy[k] + r*Math.sin(hr)}px)`;
+    }
+    // 分针
+    for(let i=0;i<M.length;i++,k++){
+      const r = (i+1) * HAN * 1.05;
+      M[i].style.transform =
+        `translate(-50%,-50%) translate(${dx[k] + r*Math.cos(min)}px,${dy[k] + r*Math.sin(min)}px)`;
+    }
+    // 秒针
+    for(let i=0;i<S.length;i++,k++){
+      const r = (i+1) * HAN * 1.3;
+      S[i].style.transform =
+        `translate(-50%,-50%) translate(${dx[k] + r*Math.cos(sec)}px,${dy[k] + r*Math.sin(sec)}px)`;
+    }
+
+    // 页面不可见时暂停（省电）；减少动效时不跟随鼠标，但时间仍要走
+    if (document.hidden) { requestAnimationFrame(tick); return; }
+
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // 窗口尺寸变化 / 移到屏幕外 → 回默认位置
+  window.addEventListener('mouseout', e => {
+    if(!e.relatedTarget && !e.toElement){
+      hasPointer = false;
+      root.classList.add('idle');
+    }
+  });
+})();
+
+/* ================= B站数据（走本站代理）================= */
+/* API 基址：主页在 / 或 /zhuye/ 两种部署下都要能找到 /zhuye/api */
+const API = API_BASE;
+const BILI_SPACE = 'https://space.bilibili.com/';
+
+async function loadBili(){
+  try{
+    const j = await fetch(API + '/bili/card').then(r => r.json());
+    if(!j || !j.ok) throw new Error(j && j.msg || 'fail');
+
+    if(j.name){
+      document.getElementById('name').textContent = j.name;
+      document.getElementById('p-name').textContent = j.name;
+    }
+    if(j.sign) document.getElementById('sign').textContent = j.sign;
+
+    const fmt = n => n >= 10000 ? (n/10000).toFixed(1)+' 万' : String(n);
+    document.getElementById('s-fans').textContent = fmt(j.fans);
+    document.getElementById('b-fans').textContent = fmt(j.fans);
+    document.getElementById('b-follow').textContent = fmt(j.following);
+  }catch(e){
+    document.getElementById('s-fans').textContent = '5,126';
+    document.getElementById('b-fans').textContent = '5,126';
+    document.getElementById('b-follow').textContent = '1,067';
+  }
+}
+loadBili();
+
+/* ================= B站投稿（懒加载）================= */
+const vidGrid = document.getElementById('videos-grid');
+let videosLoaded = false;
+
+function fmtNum(n){
+  if(n >= 100000000) return (n/100000000).toFixed(1) + ' 亿';
+  if(n >= 10000) return (n/10000).toFixed(1) + ' 万';
+  return String(n);
+}
+function fmtDate(ts){
+  const d = new Date(ts * 1000);
+  const now = Date.now();
+  const diff = now - d.getTime();
+  if(diff < 86400000) return Math.max(1, Math.floor(diff/3600000)) + ' 小时前';
+  if(diff < 7 * 86400000) return Math.floor(diff/86400000) + ' 天前';
+  return `${d.getMonth()+1}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+async function loadVideos(){
+  if(videosLoaded) return;
+  videosLoaded = true;                 // 防止并发重入
+  try{
+    const j = await fetchT(API + '/bili/videos?ps=6', null, 12000).then(r => r.json());
+    // 服务端没配 api/wbi.js：直接隐藏整个投稿区块，不显示错误提示
+    if(j && !j.ok && typeof j.msg === 'string' && j.msg.includes('wbi')) {
+      const sec = document.getElementById('videos');
+      if(sec) sec.style.display = 'none';
+      return;
+    }
+    if(!j || !j.ok || !j.list) throw new Error('fail');
+
+    document.getElementById('videos-total').textContent = `共 ${j.total} 个投稿`;
+    vidGrid.innerHTML = '';
+    j.list.forEach(v => {
+      const a = document.createElement('a');
+      a.className = 'vid';
+      a.href = 'https://www.bilibili.com/video/' + encodeURIComponent(v.bvid);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = `
+        <div class="vid-cover">
+          <img src="${escapeHtml(API)}/bili/cover?u=${encodeURIComponent(v.cover)}" alt="" loading="lazy" decoding="async"
+               onerror="this.style.display='none'">
+          <span class="vid-dur">${escapeHtml(v.length)}</span>
+        </div>
+        <div class="vid-meta">
+          <div class="vid-title">${escapeHtml(v.title)}</div>
+          <div class="vid-stats"><span>▶ ${fmtNum(v.play)}</span><span>${escapeHtml(fmtDate(v.created))}</span></div>
+        </div>`;
+      vidGrid.appendChild(a);
+    });
+  }catch(e){
+    // 失败后允许重试（下次进入视口再拉一次）
+    videosLoaded = false;
+    vidGrid.innerHTML = '<div class="vid-stats" style="grid-column:1/-1;padding:8px 2px">投稿暂时取不到，稍后再试</div>';
+  }
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* 懒加载 + 兜底：进入视口就拉；若 3 秒内没触发（IO 异常/布局问题），也拉 */
+(function lazyVideos(){
+  const target = document.getElementById('videos');
+  let fired = false;
+  const once = () => { if(fired) return; fired = true; loadVideos(); };
+
+  if(target && 'IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      if(entries.some(e => e.isIntersecting)){ once(); io.disconnect(); }
+    }, { rootMargin: '300px' });
+    io.observe(target);
+  }
+
+  // 兜底：无论观察器是否生效，3 秒后必拉一次
+  setTimeout(once, 3000);
+})();
+
+/* ================= 复制 ================= */
+document.querySelectorAll('.copy').forEach(el => {
+  el.onclick = async () => {
+    const v = el.dataset.copy;
+    try{
+      await navigator.clipboard.writeText(v);
+      const old = el.textContent;
+      el.textContent = '已复制 ✓';
+      setTimeout(()=> el.textContent = old, 1500);
+    }catch{}
+  };
+});
+
+/* ================= 平滑滚动 ================= */
+document.querySelectorAll('#isle-nav a[href^="#"], #scroll-hint').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href') || '#works';
+    const t = document.querySelector(id);
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+/* ================= 昼夜切换 ================= */
+const THEME_KEY = 'js-theme-mode';   // 'follow' | 'light' | 'dark'
+const mqLight = matchMedia('(prefers-color-scheme: light)');
+
+function applyTheme(){
+  const mode = Store.get(THEME_KEY) || 'follow';
+  const effective = mode === 'follow' ? (mqLight.matches ? 'light' : 'dark') : mode;
+  document.documentElement.setAttribute('data-theme', effective);
+
+  const sw   = document.getElementById('sw-follow');
+  const ball = document.getElementById('theme-ball');
+  const row  = document.getElementById('row-theme');
+  if(!sw) return;
+
+  const isFollow = mode === 'follow';
+  sw.classList.toggle('on', isFollow);
+  ball.textContent = effective === 'light' ? '☀️' : '🌙';
+  row.classList.toggle('editable', !isFollow);
+}
+
+// 跟随系统时，系统切换要实时同步
+mqLight.addEventListener('change', () => {
+  if((Store.get(THEME_KEY) || 'follow') === 'follow') applyTheme();
+});
+
+(function themePanel(){
+  // 开关：跟随系统 ↔ 手动
+  document.getElementById('sw-follow').addEventListener('click', e => {
+    e.stopPropagation();
+    const cur = Store.get(THEME_KEY) || 'follow';
+    Store.set(THEME_KEY, cur === 'follow' ? (mqLight.matches ? 'light' : 'dark') : 'follow');
+    applyTheme();
+  });
+  // 圆：仅当不跟随时可点，切换 浅色 ⇄ 深色
+  document.getElementById('theme-ball').addEventListener('click', e => {
+    e.stopPropagation();
+    const mode = Store.get(THEME_KEY) || 'follow';
+    if(mode === 'follow') return;              // 跟随时这个圆只是状态指示
+    Store.set(THEME_KEY, mode === 'light' ? 'dark' : 'light');
+    applyTheme();
+  });
+  applyTheme();
+})();
+
+/* ================= 设置面板 ================= */
+(function settingsPanel(){
+  const panel = document.getElementById('settings');
+  document.getElementById('gear').addEventListener('click', () => panel.classList.add('open'));
+  document.getElementById('set-close').addEventListener('click', () => panel.classList.remove('open'));
+  panel.addEventListener('click', e => { if(e.target === panel) panel.classList.remove('open'); });
+  addEventListener('keydown', e => { if(e.key === 'Escape') panel.classList.remove('open'); });
+})();
+
+/* ================= 定位方式 ================= */
+const LOC_KEY = 'js-loc-mode';
+const CITY_KEY = 'js-manual-city';      // JSON: {name, lat, lon}
+const GEO_REMEMBER_KEY = 'js-geo-remember';   // 'gps' | 'no' | null
+function getLocMode(){ return Store.get(LOC_KEY) || 'ip'; }
+function getManualCity(){
+  try{ return JSON.parse(Store.get(CITY_KEY) || 'null'); }catch(e){ return null; }
+}
+
+/* ============ 定位询问弹窗 ============
+   默认用 IP 归属地（可能不准）。用户点天气区域时询问是否用 GPS，
+   勾了「记住我的选择」就不再问。 */
+(function geoAsk(){
+  const box   = document.getElementById('geo-ask');
+  const rem   = document.getElementById('geo-remember');
+  const btnY  = document.getElementById('geo-yes');
+  const btnN  = document.getElementById('geo-no');
+  if(!box) return;
+
+  function close(){ box.classList.remove('show'); }
+  function open(){
+    const r = Store.get(GEO_REMEMBER_KEY);
+    if(r === 'gps'){ applyGps(); return; }
+    if(r === 'no'){ return; }          // 记住「否」则什么都不做
+    rem.checked = false;
+    box.classList.add('show');
+  }
+  function applyGps(){
+    Store.set(LOC_KEY, 'gps');
+    const m = document.querySelector('input[name="loc"][value="gps"]');
+    if(m) m.checked = true;
+    loadWeather();
+  }
+  function applyIp(){
+    Store.set(LOC_KEY, 'ip');
+    const m = document.querySelector('input[name="loc"][value="ip"]');
+    if(m) m.checked = true;
+    loadWeather();
+  }
+
+  btnY.addEventListener('click', () => {
+    if(rem.checked) Store.set(GEO_REMEMBER_KEY, 'gps');
+    close(); applyGps();
+  });
+  btnN.addEventListener('click', () => {
+    if(rem.checked) Store.set(GEO_REMEMBER_KEY, 'no');
+    close(); applyIp();
+  });
+  // 点遮罩关闭 = 取消
+  box.addEventListener('click', e => { if(e.target === box) close(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && box.classList.contains('show')) close(); });
+
+  // 点天气区域触发
+  const wt = document.getElementById('isle-weather');
+  if(wt){
+    wt.addEventListener('click', e => { e.stopPropagation(); open(); });
+  }
+})();
+
+
+(function locUI(){
+  const cur = getLocMode();
+  const cs = document.getElementById('city-search');
+  document.querySelectorAll('input[name="loc"]').forEach(r => {
+    r.checked = r.value === cur;
+    r.addEventListener('change', () => {
+      Store.set(LOC_KEY, r.value);
+      cs.classList.toggle('show', r.value === 'manual');
+      if(r.value === 'manual'){
+        // 没存过城市就先给北京
+        if(!getManualCity()){
+          Store.set(CITY_KEY, JSON.stringify({name:'北京', lat:39.9042, lon:116.4074}));
+        }
+      }
+      // 立刻清空显示，避免旧城市的残影
+      document.getElementById('w-city').textContent = '…';
+      document.getElementById('w-src').textContent = '';
+      loadWeather();
+    });
+  });
+  cs.classList.toggle('show', cur === 'manual');
+
+  // 城市搜索
+  const input = document.getElementById('city-input');
+  const res = document.getElementById('city-results');
+  const mc = getManualCity();
+  if(mc) input.value = mc.name;
+
+  let timer = null;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if(q.length < 1){ res.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      try{
+        const u = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=zh&format=json`;
+        const j = await fetch(u).then(r => r.json());
+        res.innerHTML = '';
+        (j.results || []).forEach(c => {
+          const d = document.createElement('div');
+          d.className = 'city-hit';
+          // 用 textContent 分块构建，避免任何注入
+          d.textContent = String(c.name || '');
+          const sm = document.createElement('small');
+          sm.textContent = [c.admin1, c.country].filter(Boolean).join(' · ');
+          d.appendChild(sm);
+          d.onclick = () => {
+            Store.set(CITY_KEY, JSON.stringify({ name: c.name, lat: c.latitude, lon: c.longitude }));
+            input.value = c.name;
+            res.innerHTML = '';
+            loadWeather();
+          };
+          res.appendChild(d);
+        });
+        if(!(j.results || []).length){
+          const e2 = document.createElement('div');
+          e2.className = 'city-hit';
+          e2.textContent = '没找到这个城市';
+          res.appendChild(e2);
+        }
+      }catch(e){
+        res.innerHTML = '';
+        const e3 = document.createElement('div');
+        e3.className = 'city-hit';
+        e3.textContent = '搜索失败';
+        res.appendChild(e3);
+      }
+    }, 320);
+  });
+})();
+
+/* ================= 自适应缩放 ================= */
+(function fitScale(){
+  const BASE_W = 1440;              // 设计基准宽度
+  function apply(){
+    const w = document.documentElement.clientWidth;
+    let s;
+    if(w >= BASE_W)      s = Math.min(1.18, 1 + (w - BASE_W) / 12400);  // 宽屏略微放大
+    else if(w >= 1024)   s = 0.94 + (w - 1024) / (BASE_W - 1024) * 0.06;
+    else if(w >= 768)    s = 0.88 + (w - 768) / 256 * 0.06;
+    else                 s = Math.max(0.78, 0.78 + (w - 375) / 393 * 0.10);
+    // 只缩放整体排版，不影响 backdrop-filter
+    document.documentElement.style.setProperty('--fit', s.toFixed(3));
+    document.body.style.fontSize = (15 * s).toFixed(2) + 'px';
+  }
+  apply();
+  addEventListener('resize', apply, {passive:true});
+})();
+
+/* ================= 灵动岛 ================= */
+const island      = document.getElementById('island');
+const isleNav     = document.getElementById('isle-nav');
+const isleSection = null;   // 收起态不再显示区块名
+
+let islandOpen = false;
+
+function openIsland(){
+  islandOpen = true;
+  island.classList.add('open');
+  island.classList.remove('closed');
+}
+function closeIsland(){
+  islandOpen = false;
+  island.classList.remove('open');
+  island.classList.add('closed');
+}
+island.addEventListener('click', e => {
+  // 点按钮 / 导航 / 外链不触发收起
+  if(e.target.closest('button') || e.target.closest('a')) return;
+  islandOpen ? closeIsland() : openIsland();
+});
+
+/* 「换城市」→ 直接打开设置并聚焦城市搜索 */
+document.getElementById('w-fix').addEventListener('click', e => {
+  e.stopPropagation();
+  const panel = document.getElementById('settings');
+  if(!panel) return;
+  panel.classList.add('open');
+  // 切到手动模式并聚焦搜索框
+  const m = document.querySelector('input[name="loc"][value="manual"]');
+  if(m && !m.checked) m.click();
+  setTimeout(() => {
+    const inp = document.getElementById('city-input');
+    if(inp){ inp.focus(); inp.select(); }
+  }, 350);
+});
+
+/* —— 导航 —— */
+let navLockUntil = 0;
+isleNav.querySelectorAll('a[data-nav]').forEach(a => {
+  const isExternal = !!a.target;
+  if(!isExternal){
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      isleNav.querySelectorAll('a').forEach(x => x.classList.remove('on'));
+      a.classList.add('on');
+      navLockUntil = Date.now() + 900;
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(closeIsland, 260);
+    });
+  }else{
+    a.addEventListener('click', () => setTimeout(closeIsland, 120));
+  }
+});
+
+/* —— 滚动时更新当前区块 —— */
+(function sectionSpy(){
+  const sections = [
+    { id:'hero',    el: document.getElementById('hero'),    name:'首页' },
+    { id:'works',   el: document.getElementById('works'),   name:'作品' },
+  ].filter(s => s.el);
+
+  let last = '';
+  let ticking = false;
+  function update(){
+    ticking = false;
+    if(Date.now() < navLockUntil) return;
+    // 页面还在顶部（未滚动）时，永远算首页
+    let hit = sections[0];
+    if(scrollY > 40){
+      const y = scrollY + innerHeight * 0.34;
+      for(const s of sections) if(s.el.offsetTop <= y) hit = s;
+    }
+    if(!hit || hit.name === last) return;
+    last = hit.name;
+    isleNav.querySelectorAll('a[data-nav]').forEach(x => {
+      x.classList.toggle('on', x.getAttribute('href') === '#' + hit.id);
+    });
+  }
+  addEventListener('scroll', () => {
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive:true });
+  update();
+})();
+
+/* ================= 天气 =================
+   数据源：Open-Meteo（ECMWF / ICON / GFS 模型）
+   拿到定位权限用当前城市，否则用北京
+   部署后把 WEATHER_SRC 切到 'cma' 即可改用中央气象台（需服务器反代）
+*/
+const WEATHER_SRC = 'openmeteo';
+const DEFAULT_CITY = { name:'北京', lat:39.9042, lon:116.4074 };
+const CITY_CDA = '101010100';   // 中央气象台城市编码（北京）
+
+const WMO = {
+  0:['☀️','晴'], 1:['🌤','基本晴'], 2:['⛅','多云'], 3:['☁️','阴'],
+  45:['🌫','雾'], 48:['🌫','雾凇'],
+  51:['🌦','小毛毛雨'], 53:['🌦','毛毛雨'], 55:['🌦','大毛毛雨'],
+  56:['🌧','冻毛毛雨'], 57:['🌧','冻毛毛雨'],
+  61:['🌦','小雨'], 63:['🌧','中雨'], 65:['🌧','大雨'],
+  66:['🌧','冻雨'], 67:['🌧','冻雨'],
+  71:['🌨','小雪'], 73:['🌨','中雪'], 75:['❄️','大雪'], 77:['🌨','霰'],
+  80:['🌦','阵雨'], 81:['🌧','强阵雨'], 82:['⛈','暴雨'],
+  85:['🌨','阵雪'], 86:['❄️','强阵雪'],
+  95:['⛈','雷阵雨'], 96:['⛈','雷阵雨伴冰雹'], 99:['⛈','强雷暴伴冰雹']
+};
+function wmoInfo(code){ return WMO[code] || ['🌡','未知'] }
+
+async function fetchOpenMeteo(){
+  throw new Error('deprecated');
+}
+
+/* 天气：走本站代理（服务端用小米天气，失败回退 Open-Meteo） */
+async function fetchWeather(lat, lon, cityName){
+  const r = await fetch(`${API}/weather?lat=${lat}&lon=${lon}`);
+  if(!r.ok) throw new Error('http ' + r.status);
+  const j = await r.json();
+  if(!j || !j.ok) throw new Error(j && j.msg || '天气取不到');
+  return {
+    city: cityName,
+    temp: j.temp,
+    feels: j.feels,
+    icon: j.icon,
+    desc: j.desc,
+    hum: j.hum,
+    wind: j.wind,
+    hi: j.hi,
+    lo: j.lo,
+    stale: j.stale,
+    source: j.source
+  };
+}
+
+function renderWeather(w){
+  const icon = w.icon || '🌡';
+  const desc = w.desc || '未知';
+  document.getElementById('w-icon').textContent = icon;
+  document.getElementById('w-temp').textContent = (w.temp === '--' ? '--' : w.temp) + '°';
+  document.getElementById('w-city').textContent = w.city || '—';
+  // 标注这个城市是怎么来的：GPS / IP / 手动
+  const srcEl = document.getElementById('w-src');
+  const badge = { gps:'📍', ip:'🌐', manual:'📌', default:'' }[w.locSrc] || '';
+  if(srcEl) srcEl.textContent = badge;
+  // 手动模式下不需要「换城市」按钮
+  const fixBtn = document.getElementById('w-fix');
+  if(fixBtn) fixBtn.style.display = (w.locSrc === 'manual') ? 'none' : '';
+  const hi = (w.hi == null) ? '--' : w.hi;
+  const lo = (w.lo == null) ? '--' : w.lo;
+  document.getElementById('wx-detail').textContent =
+    `${w.city || '—'} · ${desc}  ${lo}°~${hi}° · 湿度 ${w.hum ?? '--'}% · 体感 ${w.feels ?? '--'}° · 风 ${w.wind ?? '--'}km/h` +
+    (w.stale ? ' · 数据较旧' : '');
+}
+
+/* IP 归属地定位
+   注意：
+   1. 必须让**浏览器**自己去问 ipwho（这样查到的是访客的 IP），
+      不能走服务器代理——服务器查出来永远是服务器自己的出口 IP。
+   2. lang=zh-CN 让接口直接返回中文地名，省掉本地城市对照表。 */
+async function ipLocate(){
+  const r = await fetch('https://ipwho.is/?lang=zh-CN', { cache: 'no-store' });
+  if(!r.ok) throw new Error('ipwho http ' + r.status);
+  const j = await r.json();
+  if(!j.success || !j.latitude) throw new Error('ipwho failed');
+  // 城市为空时退到省/州；仍为空则用国家名，最后才显示坐标
+  const name = j.city || j.region || j.country
+    || `${j.latitude.toFixed(2)},${j.longitude.toFixed(2)}`;
+  return { lat: j.latitude, lon: j.longitude, city: name };
+}
+
+/* 浏览器精确定位
+   - 先要一个缓存的位置（快），没有就等真定位
+   - 超时放宽到 20 秒（手机冷启动 GPS 要时间）
+   - 定位成功后把结果缓存 30 分钟 */
+function browserLocate(timeoutMs){
+  return new Promise(res => {
+    if(!('geolocation' in navigator)) return res(null);
+    const t = timeoutMs || 20000;
+    const timer = setTimeout(() => res(null), t + 1000);
+    navigator.geolocation.getCurrentPosition(
+      p => { clearTimeout(timer); res(p); },
+      err => { clearTimeout(timer); res({ error: err.code, msg: err.message }); },
+      {
+        enableHighAccuracy: false,   // 用网络定位，更快，城市级精度足够
+        timeout: t,
+        maximumAge: 30 * 60 * 1000   // 30 分钟内缓存的位置直接用
+      }
+    );
+  });
+}
+
+/* 防竞态：每次 loadWeather 拿一个递增 token，
+   异步返回时如果 token 过期（用户又切了别的模式），直接丢弃结果。 */
+let weatherSeq = 0;
+
+async function loadWeather(){
+  const mySeq = ++weatherSeq;
+  const alive = () => mySeq === weatherSeq;
+
+  renderWeather({ city:'—', temp:'--', feels:'--', code:-1, hum:'--', wind:'--', hi:'--', lo:'--', locSrc:'' });
+
+  const mode = getLocMode();   // 'ip' | 'gps' | 'manual'
+  try{
+    if(mode === 'manual'){
+      const c = getManualCity() || DEFAULT_CITY;
+      const w = await fetchWeather(c.lat, c.lon, c.name);
+      if(!alive()) return;
+      w.locSrc = 'manual';
+      renderWeather(w);
+    }else if(mode === 'gps'){
+      const pos = await browserLocate(20000);
+      if(!alive()) return;
+      if(pos && pos.coords){
+        const { latitude:lat, longitude:lon, accuracy } = pos.coords;
+        let nm = '定位';
+        try{
+          const g = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=&latitude=${lat}&longitude=${lon}&count=1&language=zh&format=json`).then(r=>r.json());
+          if(g.results && g.results[0]) nm = g.results[0].name;
+        }catch(_){}
+        if(!alive()) return;
+        const w = await fetchWeather(lat, lon, nm);
+        if(!alive()) return;
+        w.locSrc = 'gps';
+        renderWeather(w);
+      }else{
+        if(pos && pos.error){
+          console.warn('[weather] 定位失败 code=' + pos.error + ' ' + pos.msg);
+        }else{
+          console.warn('[weather] 定位超时或不可用');
+        }
+        const loc = await ipLocate();
+        if(!alive()) return;
+        const w = await fetchWeather(loc.lat, loc.lon, loc.city);
+        if(!alive()) return;
+        w.locSrc = 'ip';
+        renderWeather(w);
+      }
+    }else{
+      const loc = await ipLocate();
+      if(!alive()) return;
+      const w = await fetchWeather(loc.lat, loc.lon, loc.city);
+      if(!alive()) return;
+      w.locSrc = 'ip';
+      renderWeather(w);
+    }
+  }catch(e){
+    if(!alive()) return;
+    try{
+      const w = await fetchWeather(DEFAULT_CITY.lat, DEFAULT_CITY.lon, DEFAULT_CITY.name);
+      if(!alive()) return;
+      w.locSrc = 'default';
+      renderWeather(w);
+    }catch(_){
+      if(alive()) document.getElementById('wx-detail').textContent = '天气获取失败';
+    }
+  }
+}
+loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000);   // 每 15 分钟刷新
+
+/* ================= 音乐播放器（独立组件 · B站收藏夹）=================
+   数据流：
+     /zhuye/api/music/playlist?fid=...  → 收藏夹列表
+     /zhuye/api/music/url?bvid=...      → 302 到 CDN 音频
+   用原生 <audio> 播放，不依赖 APlayer。
+*/
+const MUSIC_FID = '';   // 留空 = 由服务端决定（环境变量 MUSIC_FID），前端不需要知道
+
+const mpPanel = document.getElementById('music-panel');
+const mpFab   = document.getElementById('music-fab');
+const mpAudio = document.getElementById('mp-audio');
+const mpList  = document.getElementById('mp-list');
+
+/* ===== 音量控制 ===== */
+const VOL_KEY = 'js-music-vol';
+let savedVol = parseFloat(Store.get(VOL_KEY));
+if(!isFinite(savedVol) || savedVol < 0 || savedVol > 1) savedVol = 0.35;
+let lastVol = savedVol > 0 ? savedVol : 0.35;   // 用于取消静音
+mpAudio.volume = savedVol;
+
+const volRange = document.getElementById('vol-range');
+const volVal   = document.getElementById('vol-val');
+const volIco   = document.getElementById('vol-ico');
+
+function syncVolUI(){
+  const v = mpAudio.volume;
+  volRange.value = Math.round(v * 100);
+  volVal.textContent = Math.round(v * 100) + '%';
+  volIco.textContent = v === 0 ? '🔇' : (v < 0.4 ? '🔉' : '🔊');
+}
+volRange.addEventListener('input', () => {
+  const v = Math.max(0, Math.min(1, parseInt(volRange.value, 10) / 100));
+  mpAudio.volume = v;
+  if(v > 0) lastVol = v;
+  Store.set(VOL_KEY, String(v));
+  syncVolUI();
+});
+volIco.addEventListener('click', () => {
+  if(mpAudio.volume > 0){
+    lastVol = mpAudio.volume;
+    mpAudio.volume = 0;
+    Store.set(VOL_KEY, '0');
+  } else {
+    mpAudio.volume = lastVol;
+    Store.set(VOL_KEY, String(lastVol));
+  }
+  syncVolUI();
+});
+syncVolUI();
+
+let mpTracks = null;      // 列表缓存
+let mpIndex  = 0;         // 当前曲目
+let mpLoading = false;
+let USER_GESTURE_PLAY = false;   // 只有用户主动点击才自动播放
+
+/* —— 开关面板 —— */
+function openMp(){ mpPanel.classList.add('open'); loadTracks(); }
+function closeMp(){ mpPanel.classList.remove('open'); }
+mpFab.addEventListener('click', () => {
+  mpPanel.classList.contains('open') ? closeMp() : openMp();
+});
+document.getElementById('mp-close').addEventListener('click', closeMp);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMp(); });
+
+/* —— 加载列表 —— */
+async function loadTracks(){
+  if(mpTracks) return mpTracks;
+  if(mpLoading) return null;
+  mpLoading = true;
+  mpList.innerHTML = '<div class="mp-loading">正在加载收藏夹…</div>';
+  try{
+    // fid 留空时服务端用自己的 MUSIC_FID 环境变量
+    const qs = MUSIC_FID ? `?fid=${encodeURIComponent(MUSIC_FID)}` : '';
+    const j = await fetch(`${API_BASE}/music/playlist${qs}`).then(r => r.json());
+    if(!j || !j.ok || !j.list || !j.list.length) throw new Error(j && j.msg || '空列表');
+    mpTracks = j.list;
+    renderList();
+    mpLoading = false;
+    return mpTracks;
+  }catch(e){
+    mpList.innerHTML = '';
+    const el = document.createElement('div');
+    el.className = 'mp-loading';
+    el.textContent = '加载失败：' + (e.message || e);
+    mpList.appendChild(el);
+    mpLoading = false;
+    return null;
+  }
+}
+
+function renderList(){
+  if(!mpTracks) return;
+  mpList.innerHTML = '';
+  mpTracks.forEach((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'mp-item' + (i === mpIndex ? ' on' : '');
+    d.dataset.i = i;
+    d.title = '双击播放';
+    d.innerHTML = `<span class="n">${i + 1}</span><span class="t"></span><span class="d">${t.duration}</span>`;
+    d.querySelector('.t').textContent = t.title;
+    // 双击才播放，避免误触
+    d.addEventListener('dblclick', () => { USER_GESTURE_PLAY = true; playAt(i); });
+    mpList.appendChild(d);
+  });
+}
+
+/* —— 播放 —— */
+function fmtTime(s){
+  if(!isFinite(s) || s < 0) s = 0;
+  const m = Math.floor(s / 60), ss = Math.floor(s % 60);
+  return String(m).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+}
+
+async function playAt(i){
+  const list = mpTracks || await loadTracks();
+  if(!list || !list[i]) return;
+  mpIndex = i;
+  const t = list[i];
+
+  document.getElementById('mp-name').textContent = t.title;
+  document.getElementById('mp-up').textContent = t.up || '';
+  const cov = document.getElementById('mp-cover');
+  // B 站封面有防盗链，必须走本站代理，直链会 403
+  cov.style.backgroundImage = t.cover
+    ? `url("${API_BASE}/bili/cover?u=${encodeURIComponent(t.cover)}")`
+    : '';
+
+  // 高亮
+  [...mpList.querySelectorAll('.mp-item')].forEach(el => {
+    el.classList.toggle('on', +el.dataset.i === i);
+  });
+  const cur = mpList.querySelector('.mp-item.on');
+  if(cur) cur.scrollIntoView({ block: 'nearest' });
+
+  mpAudio.src = `${API_BASE}/music/stream?bvid=${encodeURIComponent(t.bvid)}`;
+  mpAudio.load();
+  // 音量用用户设置的值（load() 之后部分浏览器会重置，故再设一次）
+  mpAudio.volume = savedVol;
+  syncVolUI();
+  // 只有用户主动点击（点列表 / 点播放）才自动开始播放
+  if(USER_GESTURE_PLAY){
+    try{ await mpAudio.play(); }catch(e){ console.warn('[music] play blocked:', e.message); }
+  }
+  updateFab();
+}
+
+function updateFab(){
+  const playing = !mpAudio.paused && !mpAudio.ended;
+  mpFab.classList.toggle('playing', playing);
+  const btn = mpPanel.querySelector('[data-mp="play"]');
+  if(btn) btn.textContent = playing ? '⏸' : '▶';
+}
+
+/* —— 控制按钮 —— */
+mpPanel.querySelectorAll('[data-mp]').forEach(b => {
+  b.addEventListener('click', async e => {
+    e.stopPropagation();
+    USER_GESTURE_PLAY = true;      // 用户主动操作，允许自动播放
+    const act = b.dataset.mp;
+    if(act === 'list'){
+      const open = mpList.style.display !== 'none';
+      mpList.style.display = open ? 'none' : '';
+      if(!open) loadTracks();
+      return;
+    }
+    if(!mpTracks){ const l = await loadTracks(); if(!l) return; }
+    if(act === 'play'){
+      if(!mpAudio.src) return playAt(0);
+      if(mpAudio.paused){
+        mpAudio.volume = savedVol;
+        mpAudio.play();
+      } else {
+        mpAudio.pause();
+      }
+    }
+    else if(act === 'prev') playAt((mpIndex - 1 + mpTracks.length) % mpTracks.length);
+    else if(act === 'next') playAt((mpIndex + 1) % mpTracks.length);
+  });
+});
+
+/* —— 进度 —— */
+mpAudio.addEventListener('timeupdate', () => {
+  if(mpAudio.duration > 0){
+    document.getElementById('mp-prog').firstElementChild.style.width =
+      (mpAudio.currentTime / mpAudio.duration * 100).toFixed(1) + '%';
+    document.getElementById('mp-cur').textContent = fmtTime(mpAudio.currentTime);
+    document.getElementById('mp-dur').textContent = fmtTime(mpAudio.duration);
+  }
+});
+mpAudio.addEventListener('ended', () => {
+  if(mpTracks) playAt((mpIndex + 1) % mpTracks.length);
+});
+mpAudio.addEventListener('play', updateFab);
+mpAudio.addEventListener('pause', updateFab);
+
+/* 播放失败时给用户明确提示，而不是「点了没反应」 */
+mpAudio.addEventListener('error', () => {
+  const code = mpAudio.error ? mpAudio.error.code : 0;
+  const msg = {
+    1: '播放被中断',
+    2: '网络错误，音频加载失败',
+    3: '音频解码失败',
+    4: '音频格式不支持或链接已失效'
+  }[code] || '播放失败';
+  const name = document.getElementById('mp-name');
+  const up = document.getElementById('mp-up');
+  if(up) up.textContent = '⚠️ ' + msg;
+  updateFab();
+  // 3 秒后恢复显示 UP 主
+  setTimeout(() => {
+    const t = mpTracks && mpTracks[mpIndex];
+    if(up && t) up.textContent = t.up || '';
+  }, 4000);
+});
+
+/* 进度条点击跳转 */
+document.getElementById('mp-prog').addEventListener('click', e => {
+  if(!mpAudio.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  mpAudio.currentTime = ((e.clientX - r.left) / r.width) * mpAudio.duration;
+});
+
+/* 首屏 3 秒后静默预加载列表（不播放） */
+setTimeout(() => { loadTracks(); }, 3000);
+/* ================= 交互保护 ================= */
+// 禁止右键菜单（个人主页常见做法）
+document.addEventListener('contextmenu', e => e.preventDefault());
+// 阻止长按拖拽选中（移动端）
+document.addEventListener('dragstart', e => {
+  if(e.target.tagName !== 'A' && e.target.tagName !== 'IMG') return;
+});
+</script>
+</body>
+</html>

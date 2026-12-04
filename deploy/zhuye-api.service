@@ -1,0 +1,34 @@
+[Unit]
+Description=Homepage API (Bilibili / weather / wallpaper / music proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 运行用户：改成你自己的低权限用户
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/homepage-api
+Environment=NODE_ENV=production
+Environment=PORT=8891
+# 数据目录（Cookie / 壁纸缓存 / 图片缓存都在这里）
+Environment=API_DIR=/opt/homepage-api
+# B 站 UID（用于抓粉丝数、投稿列表）
+Environment=BILI_UID=
+# B 站收藏夹 ID（用于音乐播放列表），可留空
+Environment=MUSIC_FID=
+ExecStart=/usr/bin/node /opt/homepage-api/server.js
+
+Restart=always
+RestartSec=3
+# 安全加固
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+# 只有这个目录可写（图片/壁纸缓存都放这里；前缀 - 表示目录不存在时不阻止启动）
+ReadWritePaths=-/opt/homepage-api/imgcache
+MemoryMax=192M
+
+[Install]
+WantedBy=multi-user.target

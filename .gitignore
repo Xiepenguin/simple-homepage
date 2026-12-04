@@ -1,0 +1,33 @@
+# 敏感文件，绝不提交
+.bili-cookie
+*.cookie
+sessions/
+wallcache/
+imgcache/
+deploy.env
+.env
+*.key
+*.pem
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 临时
+*.bak
+*.bak-*
+_*.json
+p*.b64
+c*.txt
+chunks.json
+index-lf.html
+
+# 框架文件（截图等演示）
+glass-demo*.html
+_frames/
+_frames2/
